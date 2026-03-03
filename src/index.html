@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio JavaScript - Ejercicios 1-27</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barra superior con logos -->
+    <div class="top-bar">
+        <div class="logos-container">
+            <img src="assets/celulas_plenum.png" alt="Células Plenum" class="logo" title="Células Plenum">
+            <img src="assets/logo.png" alt="Logo" class="logo" title="Plenusoft">
+            <img src="assets/itescam.jpg" alt="ITESCAM" class="logo" title="ITESCAM">
+            <img src="assets/tecnm.png" alt="TecNM" class="logo" title="TecNM">
+        </div>
+        <div class="top-bar-title">
+            <span class="badge-lab">LAB 3.5</span>
+        </div>
+    </div>
+
+    <!-- Header con logo de JavaScript -->
+    <header>
+        <div class="header-content">
+            <div class="logo-javascript">
+                <img src="assets/logo-javascript.png" alt="JavaScript Logo" class="js-logo" onerror="this.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg'">
+            </div>
+            <h1>JavaScript <span class="highlight">Laboratory</span></h1>
+            <p>Ejercicios de lógica de programación • Tema 3.5</p>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        <div class="main-container">
+            <!-- Panel lateral izquierdo -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <i class="fas fa-list-ul"></i>
+                    <h2>Ejercicios</h2>
+                </div>
+                
+                <div class="buscador-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="buscarEjercicio" placeholder="Buscar ejercicio...">
+                </div>
+                
+                <div class="menu-ejercicios" id="menuEjercicios"></div>
+                
+                <<div class="stats-card">
+    <div class="stat-item" data-tooltip="Total de ejercicios disponibles">
+        <span class="stat-value">27</span>
+        <span class="stat-label">Ejercicios</span>
+    </div>
+    <div class="stat-item" data-tooltip="Lenguaje de programación">
+        <span class="stat-value">JS</span>
+        <span class="stat-label">JavaScript</span>
+    </div>
+    <div class="stat-item" data-tooltip="Ejercicios funcionales">
+        <span class="stat-value">✓</span>
+        <span class="stat-label">Completados</span>
+    </div>
+</div>
+            </aside>
+
+            <!-- Panel principal derecho -->
+            <section class="content-panel">
+                <div class="exercise-header">
+                    <div class="exercise-tag" id="ejercicioTag">Ejercicio #1</div>
+                    <h2 id="tituloEjercicio">Selecciona un ejercicio</h2>
+                    <p id="descripcionEjercicio">Haz clic en cualquier ejercicio del menú lateral</p>
+                </div>
+
+                <!-- Pestañas de código y ejecución -->
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="showTab('codigo')">
+                            <i class="fas fa-code"></i> Código
+                        </button>
+                        <button class="tab-btn" onclick="showTab('ejecucion')">
+                            <i class="fas fa-play"></i> Ejecutar
+                        </button>
+                    </div>
+
+                    <!-- Panel de Código - ESTILO MAC -->
+                    <div id="tabCodigo" class="tab-panel active">
+                        <div class="mac-window">
+                            <div class="mac-title-bar">
+                                <div class="mac-buttons">
+                                    <span class="mac-btn mac-close"></span>
+                                    <span class="mac-btn mac-minimize"></span>
+                                    <span class="mac-btn mac-maximize"></span>
+                                </div>
+                                <div class="mac-file-info">
+                                    <i class="fas fa-js"></i>
+                                    <span>ejercicio.js</span>
+                                </div>
+                                <button id="btnCopiar" class="btn-copiar-mac">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="codigo-contenedor-mac">
+                                <pre><code id="codigoMostrado" class="language-javascript">// Selecciona un ejercicio para ver su código</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Ejecución -->
+                    <div id="tabEjecucion" class="tab-panel">
+                        <div class="input-area" id="inputArea"></div>
+                        <button id="btnEjecutar" class="btn-ejecutar">
+                            <i class="fas fa-play-circle"></i> Ejecutar Ejercicio
+                        </button>
+                        <div class="resultado-card">
+                            <div class="resultado-header">
+                                <i class="fas fa-terminal"></i>
+                                <h4>Resultado</h4>
+                            </div>
+                            <pre id="resultadoTexto" class="resultado-texto">Esperando ejecución...</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <i class="fas fa-flask footer-icon"></i>
+                <h3>Laboratorio 3.5</h3>
+                <p>Ejercicios de JavaScript • Lógica de Programación</p>
+            </div>
+            
+            <div class="footer-section">
+                <i class="fas fa-code-branch footer-icon"></i>
+                <h3>27 Ejercicios</h3>
+                <p>Completamente funcionales</p>
+            </div>
+            
+            <div class="footer-section">
+                <i class="fas fa-calendar-alt footer-icon"></i>
+                <h3>2026</h3>
+                <p>Desarrollado para aprender</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="logos-footer">
+                <img src="assets/celulas_plenum.png" alt="Células Plenum" class="footer-logo" title="Células Plenum">
+                <img src="assets/logo.png" alt="Plenusoft" class="footer-logo" title="Plenusoft">
+                <img src="assets/itescam.jpg" alt="ITESCAM" class="footer-logo" title="ITESCAM">
+                <img src="assets/tecnm.png" alt="TecNM" class="footer-logo" title="TecNM">
+            </div>
+            
+            <div class="collaboration-info">
+                <div class="collab-badge">
+                    <span class="collab-title">🚀 COLABORACIÓN</span>
+                </div>
+                <div class="collab-logos">
+                    <div class="collab-item">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>Programa Dual</span>
+                    </div>
+                    <div class="collab-item">
+                        <i class="fas fa-building"></i>
+                        <span>Plenusoft</span>
+                    </div>
+                    <div class="collab-item">
+                        <i class="fas fa-university"></i>
+                        <span>ITESCAM</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="github-section">
+                <a href="https://github.com/Ezequie1Sc" target="_blank" class="github-link">
+                    <i class="fab fa-github github-icon"></i>
+                    <span class="github-username">@Ezequie1Sc</span>
+                </a>
+            </div>
+            
+            <p class="copyright">
+                <i class="fas fa-copyright"></i> 2026 - Todos los derechos reservados
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const panels = document.querySelectorAll('.tab-panel');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            panels.forEach(panel => panel.classList.remove('active'));
+            
+            if (tabName === 'codigo') {
+                tabs[0].classList.add('active');
+                document.getElementById('tabCodigo').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('tabEjecucion').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
